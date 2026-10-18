@@ -164,7 +164,29 @@ Saison de référence : 2015/16 (season_id = 27), 38 matchs du FC Barcelone.
 - Conduites surreprésentées (contrôles enregistrés comme conduites).
 - Seuils (25 yards, 10 observations) à tester pour la robustesse.
 
-## 8. Références
+## 8. Model checking et analyse de sensibilité (étape 7)
+
+- **Outil** : PRISM 4.8.1 (moteur explicite, précision 10⁻¹⁰).
+- **Modèle** : variables s (192 zones, but, perte, début) et a (0 = choisir, 1–4 = action choisie). État « début » qui tire la zone de départ selon les fréquences observées.
+  - DTMC = politique observée ; MDP = actions disponibles (≥ 10 observations), PRISM choisit la meilleure.
+  - Probabilités < 10⁻⁷ retirées puis renormalisation ; distributions écrites pour sommer exactement à 1.
+- **Propriétés (PCTL)** : P=? [F "but"] ; Pmax=? [F "but"] ; P=? [!"perte" U<=21 "but"] (but en ≤ 10 actions) ; R{"actions"}=? [F "fin"] (longueur moyenne).
+- **Sensibilité** : paramètres k_conduite, k_passe_courte, k_passe_longue (multiplient P(perte)) et k_tir (multiplie P(but | tir)) ; les autres issues sont ajustées proportionnellement.
+
+### Résultats
+- **Validation croisée** : PRISM = Python à 10⁻⁶ près (2015/16 : 2,7401 % et 6,3076 % ; 2020/21 : 2,3138 % et 5,9047 %). La comparaison zone par zone a révélé un bug d'export, corrigé.
+- But en ≤ 10 actions : modèle 1,18 % contre réel 1,29 % (2015/16) ; 0,82 % contre 0,85 % (2020/21). Longueur : 13,28 contre 13,45 ; 14,90 contre 15,21. Légère sous-estimation due à l'hypothèse de Markov.
+- Part des buts en ≤ 10 actions : 43 % (2015/16) contre 35 % (2020/21).
+- **+10 % sur chaque compétence (2015/16 / 2020/21)** : tir +9,6 / +9,6 % ; passe courte +5,9 / +6,5 % ; conduite +5,3 / +5,2 % ; passe longue +3,0 / +2,6 %.
+- **Par point de réussite (2015/16)** : passe courte ≈ 9,9 % de buts par point ; conduite ≈ 9,6 % ; tir ≈ 5,5 % ; passe longue ≈ 2,5 %. À effort égal, la fiabilité des passes courtes rapporte presque deux fois plus que la conversion.
+- Passes courtes, −10 % de pertes par tiers : défensif +0,28 % ; milieu +1,08 % ; offensif +4,48 % (les trois quarts de l'effet).
+- Conversion des tirs : 17,6 % (2015/16) contre 13,9 % (2020/21).
+
+### Limites spécifiques
+- Toutes choses égales par ailleurs ; compétences supposées indépendantes ; amélioration uniforme sauf ciblage explicite.
+- PRISM au lieu de PAT (même démarche ; export PAT = extension possible).
+
+## 9. Références
 
 - Rudd (2011) : premières chaînes de Markov sur les possessions au football.
 - Singh (2019) : Expected Threat (xT), grille 16 × 12.

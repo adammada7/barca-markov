@@ -1,0 +1,11 @@
+// 1. Probabilité qu'une possession finisse en but (politique observée)
+P=? [ F "but" ]
+
+// 2. Probabilité maximale de marquer (politique optimale, modèle MDP)
+Pmax=? [ F "but" ]
+
+// 3. Probabilité de marquer en 10 actions ou moins (1 pas pour la zone de départ + 2 pas par action)
+P=? [ !"perte" U<=21 "but" ]
+
+// 4. Nombre moyen d'actions par possession
+R{"actions"}=? [ F "fin" ]
